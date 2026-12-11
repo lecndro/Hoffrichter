@@ -20,8 +20,8 @@ body{font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);backgrou
 
 /* Weicher Seitenwechsel (Chrome/Edge), sonst einfaches Einblenden */
 @view-transition{navigation:auto}
-::view-transition-group(root){animation-duration:.35s;animation-timing-function:var(--ease)}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+::view-transition-group(root){animation-duration:.45s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 @keyframes fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
@@ -155,7 +155,7 @@ details.service[open]::details-content{block-size:auto}
   .service-body{grid-template-columns:minmax(240px,2fr) 3fr;align-items:center;gap:28px}
 }
 /* Über uns: Foto neben dem Einleitungstext */
-.about{display:grid;gap:28px;align-items:center;margin-bottom:8px}
+.about{display:grid;gap:28px;align-items:start;margin-bottom:8px}
 .about .portrait{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);box-shadow:0 12px 28px rgba(20,28,20,.22)}
 @media(min-width:720px){
   .about{grid-template-columns:minmax(220px,300px) 1fr;gap:44px}
@@ -166,6 +166,9 @@ details.service[open]::details-content{block-size:auto}
 .hero.hero-photo.hero-kontakt{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-kontakt.jpg");background-position:0 0,50% 45%}
 .hero.hero-photo.hero-ueber-uns{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-ueber-uns.jpg");background-position:0 0,50% 32%}
 .hero.hero-photo.hero-leistungen{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-leistungen.jpg");background-position:0 0,50% 80%}
+/* Läuft der weiche Seitenwechsel wirklich (die Klasse "vt" setzt ein kleines Skript im Kopf jeder Seite), übernimmt er das Einblenden.
+   Sonst, zum Beispiel beim Öffnen der Dateien direkt vom Computer oder in anderen Browsern, bleiben die Einblend-Animationen aktiv. */
+html.vt section,html.vt .hero h1,html.vt .cards>*{animation:none}
 /* Rücksicht auf Nutzer, die Animationen abgeschaltet haben */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
