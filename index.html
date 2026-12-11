@@ -17,10 +17,11 @@
 <meta property="og:image" content="https://lecndro.github.io/Hoffrichter/bilder/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("logo-fliegt")</script>
 </head>
 <body>
 <header class="side" id="side">
-  <a class="logo" href="index.html"><img src="bilder/logo-gelb.png" alt="Hoffrichter – Baum · Landschaft · Garten"></a>
+  <a class="logo" href="index.html"><picture><source media="(min-width:801px)" srcset="bilder/logo-voll-gelb.png"><img src="bilder/logo-gelb.png" alt="Hoffrichter – Baum · Landschaft · Garten"></picture></a>
   <button class="menu-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('side').classList.toggle('open'))">Menü</button>
   <nav>
     <a class="active" href="index.html">Start</a>
@@ -110,36 +111,7 @@
   </div>
   <div class="foot-legal">© 2026 Hoffrichter – Baum · Landschaft · Garten · <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></div>
 </footer>
-<script>
-  // Logo auf der Startseite lässt sich mit der Maus leicht kippen (3D). logo-kipp.js
-  (function () {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return; // nur mit Maus
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var bereich = document.querySelector('.hero-start');
-    var titel = bereich && bereich.querySelector('.logo-hero');
-    if (!titel) return;
-    var vorne = titel.querySelector('img');
-    var koerper = document.createElement('span');
-    koerper.className = 'kipp';
-    titel.appendChild(koerper);
-    koerper.appendChild(vorne);
-    for (var i = 1; i <= 7; i++) { // Ebenen dahinter ergeben die Tiefe
-      var ebene = document.createElement('img');
-      ebene.src = 'bilder/logo-voll-kante.png';
-      ebene.alt = '';
-      ebene.setAttribute('aria-hidden', 'true');
-      ebene.className = 'kante';
-      ebene.style.transform = 'translateZ(' + (-1.5 * i) + 'px)';
-      koerper.appendChild(ebene);
-    }
-    bereich.addEventListener('pointermove', function (e) {
-      var r = bereich.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      koerper.style.transform = 'rotateY(' + (x * 28).toFixed(2) + 'deg) rotateX(' + (-y * 22).toFixed(2) + 'deg)';
-    });
-    bereich.addEventListener('pointerleave', function () { koerper.style.transform = ''; });
-  })();
-</script>
+<script src="leuchtdaten.js" defer></script>
+<script src="effekte.js" defer></script>
 </body>
 </html>
