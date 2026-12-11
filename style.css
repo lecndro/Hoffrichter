@@ -414,6 +414,9 @@ main h1,main h2,main h3,main p,main a{overflow-wrap:break-word}
     -webkit-mask-image:linear-gradient(transparent 28%,#000 78%);mask-image:linear-gradient(transparent 28%,#000 78%)}
   .side>*{position:relative;z-index:1}
 }
+/* Kompakter Einleitungstext auf der Startseite */
+.kompakt{max-width:66ch;margin-bottom:28px}
+
 /* Rücksicht auf Nutzer, die Animationen abgeschaltet haben */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
