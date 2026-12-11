@@ -28,8 +28,9 @@
   </nav>
 </header>
 <main>
-  <div class="hero hero-photo">
+  <div class="hero hero-photo hero-start">
     <h1 class="logo-hero"><img src="bilder/logo-voll-gelb.png" alt="Hoffrichter – Baum · Landschaft · Garten"></h1>
+    <a class="btn" href="kontakt.html">Termin anfragen</a>
   </div>
   <section id="start">
     <h2>Baum · Landschaft · Garten</h2>
@@ -49,13 +50,24 @@
       </a>
     </div>
 
-    <h2 style="margin-top:56px">Aus der Praxis</h2>
+  </section>
+  <div class="wash"><section>
+    <h2>Aus der Praxis</h2>
     <div class="gallery">
-      <img src="bilder/leistungen/baumklettern.webp" alt="Kletterer am Stamm einer hohen Fichte" loading="lazy" style="object-position:50% 90%">
-      <img src="bilder/leistungen/baumstumpf.webp" alt="Baumstumpffräse im Einsatz" loading="lazy" style="object-position:50% 40%">
-      <img src="bilder/leistungen/sonstiges.webp" alt="Gärtner mit Leiter vor Hügellandschaft" loading="lazy" style="object-position:50% 62%">
-      <img src="bilder/leistungen/gruenschnitt.webp" alt="Anhänger vor einem Haufen Grünschnitt" loading="lazy">
+      <figure><button type="button" class="zoom" aria-label="Bild vergrößern: Klettern in der Krone"><img src="bilder/leistungen/baumklettern.webp" alt="Kletterer am Stamm einer hohen Fichte" loading="lazy" style="object-position:50% 90%"></button><figcaption>Klettern in der Krone</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Bild vergrößern: Stumpffräsen"><img src="bilder/leistungen/baumstumpf.webp" alt="Baumstumpffräse im Einsatz" loading="lazy" style="object-position:50% 40%"></button><figcaption>Stumpffräsen</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Bild vergrößern: Unterwegs im Einsatz"><img src="bilder/leistungen/sonstiges.webp" alt="Gärtner mit Leiter vor Hügellandschaft" loading="lazy" style="object-position:50% 62%"></button><figcaption>Unterwegs im Einsatz</figcaption></figure>
+      <figure><button type="button" class="zoom" aria-label="Bild vergrößern: Grünschnitt abfahren"><img src="bilder/leistungen/gruenschnitt.webp" alt="Anhänger vor einem Haufen Grünschnitt" loading="lazy" style="object-position:50% 50%"></button><figcaption>Grünschnitt abfahren</figcaption></figure>
     </div>
+
+  </section></div>
+  <section>
+    <h2>So läuft es ab</h2>
+    <ol class="steps">
+      <li><strong>Anfrage</strong>Die Kontaktaufnahme erfolgt ausschließlich über unser <a href="kontakt.html#formular">Kontaktformular</a>. Schildern Sie dort kurz Ihr Anliegen.</li>
+      <li><strong>Besichtigung</strong>Beim kostenlosen Termin vor Ort schauen wir uns alles gemeinsam an.</li>
+      <li><strong>Angebot und Umsetzung</strong>Sie erhalten ein unverbindliches Angebot. Wenn es passt, geht es los.</li>
+    </ol>
 
     <div class="cta">
       <h2>Kostenloser Besichtigungstermin</h2>
@@ -64,6 +76,37 @@
     </div>
   </section>
 </main>
-<footer>© 2026 Hoffrichter – Baum · Landschaft · Garten · <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></footer>
+<dialog id="lightbox" aria-label="Vergrößertes Bild"><button type="button" class="close" aria-label="Schließen">×</button><img alt=""></dialog>
+<script>
+  // Galerie: Bild antippen zum Vergrößern
+  (function () {
+    var box = document.getElementById('lightbox');
+    var big = box.querySelector('img');
+    document.querySelectorAll('.gallery .zoom').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var im = b.querySelector('img');
+        big.src = im.currentSrc || im.src;
+        big.alt = im.alt;
+        box.showModal();
+      });
+    });
+    box.addEventListener('click', function () { box.close(); });
+  })();
+</script>
+<footer>
+  <div class="foot">
+    <div class="foot-brand">
+      <img src="bilder/logo.png" alt="" width="64" height="64" loading="lazy">
+      <p><strong>Hoffrichter</strong>Baum · Landschaft · Garten<br>Emmendingen und Umgebung</p>
+    </div>
+    <nav class="foot-nav" aria-label="Seiten">
+      <a href="index.html">Start</a>
+      <a href="ueber-uns.html">Über uns</a>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </div>
+  <div class="foot-legal">© 2026 Hoffrichter – Baum · Landschaft · Garten · <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></div>
+</footer>
 </body>
 </html>

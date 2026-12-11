@@ -32,7 +32,7 @@
   <section>
     <h2>Das bieten wir an</h2>
     <div class="cards services">
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Pflanz- und Heckenschnitt</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/heckenschnitt.webp" alt="Geschnittene Hecken und Formgehölze vor einem Haus" loading="lazy" onerror="this.remove()"></div>
@@ -42,7 +42,7 @@
           </div>
         </div>
       </details>
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Baumpflege / -Fällungen</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/baumpflege.webp" alt="Baumkletterer mit Seil und Helm schneidet einen Baumstamm mit der Motorsäge" loading="lazy" style="object-position:50% 40%" onerror="this.remove()"></div>
@@ -52,7 +52,7 @@
           </div>
         </div>
       </details>
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Baumklettern (SKT)</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/baumklettern.webp" alt="Baumkletterer mit Seil und Helm arbeitet am Stamm einer hohen Fichte" loading="lazy" style="object-position:50% 90%" onerror="this.remove()"></div>
@@ -62,7 +62,7 @@
           </div>
         </div>
       </details>
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Baumstumpf- und Wurzelfräsen</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/baumstumpf.webp" alt="Baumstumpffräse im Einsatz neben einem gefrästen Baumstumpf" loading="lazy" style="object-position:50% 38%" onerror="this.remove()"></div>
@@ -72,7 +72,7 @@
           </div>
         </div>
       </details>
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Mäharbeiten</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/maeharbeiten.jpg" alt="Mäharbeiten" loading="lazy" onerror="this.remove()"></div>
@@ -82,7 +82,7 @@
           </div>
         </div>
       </details>
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Grünschnittabholung</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/gruenschnitt.webp" alt="Anhänger vor einem großen Haufen Grünschnitt" loading="lazy" onerror="this.remove()"></div>
@@ -92,7 +92,7 @@
           </div>
         </div>
       </details>
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Pflanzplanung und Umsetzung</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/pflanzplanung.webp" alt="Gezeichneter Pflanzplan für einen Garten" loading="lazy" onerror="this.remove()"></div>
@@ -102,7 +102,7 @@
           </div>
         </div>
       </details>
-      <details class="card service" name="leistung">
+      <details class="card service">
         <summary>Und vieles mehr …</summary>
         <div class="service-body">
           <div class="media"><img src="bilder/leistungen/sonstiges.webp" alt="Gärtner trägt eine Leiter über der Schulter vor einer Hügellandschaft" loading="lazy" style="object-position:50% 68%" onerror="this.remove()"></div>
@@ -117,6 +117,99 @@
     <a class="btn" href="kontakt.html">Angebot anfragen</a>
   </section>
 </main>
-<footer>© 2026 Hoffrichter – Baum · Landschaft · Garten · <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></footer>
+<footer>
+  <div class="foot">
+    <div class="foot-brand">
+      <img src="bilder/logo.png" alt="" width="64" height="64" loading="lazy">
+      <p><strong>Hoffrichter</strong>Baum · Landschaft · Garten<br>Emmendingen und Umgebung</p>
+    </div>
+    <nav class="foot-nav" aria-label="Seiten">
+      <a href="index.html">Start</a>
+      <a href="ueber-uns.html">Über uns</a>
+      <a href="leistungen.html">Leistungen</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </div>
+  <div class="foot-legal">© 2026 Hoffrichter – Baum · Landschaft · Garten · <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></div>
+</footer>
+<script>
+  // Leistungskarten: weich auf- und zuklappen, und von selbst schließen, sobald man weiterscrollt
+  (function () {
+    var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var karten = Array.prototype.slice.call(document.querySelectorAll('details.service'));
+    document.documentElement.style.overflowAnchor = 'none'; // die Position gleichen wir selbst aus
+
+    karten.forEach(function (karte) {
+      var inhalt = karte.querySelector('.service-body');
+      var huelle = document.createElement('div');
+      huelle.className = 'service-wrap';
+      karte.insertBefore(huelle, inhalt);
+      huelle.appendChild(inhalt);
+
+      karte.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault();
+        schalte(karte, !(karte.open && !karte.zu));
+      });
+    });
+
+    // Erstes Element unterhalb der Karte: Es soll beim Schließen an seiner Stelle bleiben
+    function darunter(karte) {
+      var unterkante = karte.offsetTop + karte.offsetHeight;
+      var naechste = karten.filter(function (k) { return k.offsetTop >= unterkante - 4 && k !== karte; })[0];
+      return naechste || document.querySelector('.cards.services + p');
+    }
+
+    function schalte(karte, auf, halten) {
+      var huelle = karte.querySelector('.service-wrap');
+      var anker = halten ? darunter(karte) : null;
+      var lage = anker ? anker.getBoundingClientRect().top + window.scrollY : 0;
+      function ausgleichen() {
+        if (!anker) return;
+        var neu = anker.getBoundingClientRect().top + window.scrollY;
+        if (neu !== lage) window.scrollBy({ top: neu - lage, behavior: 'instant' });
+        lage = neu;
+      }
+
+      if (auf) karte.startY = window.scrollY;
+      if (ruhig || !huelle.animate) { karte.open = auf; ausgleichen(); return; }
+
+      var von = karte.open ? huelle.offsetHeight : 0;
+      if (karte.lauf) karte.lauf.cancel();
+      karte.open = true;
+      karte.zu = !auf;
+      var nach = auf ? karte.querySelector('.service-body').offsetHeight : 0;
+      var lauf = huelle.animate({ height: [von + 'px', nach + 'px'] }, { duration: 420, easing: 'cubic-bezier(.33,0,.2,1)', fill: 'forwards' });
+      karte.lauf = lauf;
+      (function folgen() { if (karte.lauf === lauf) { ausgleichen(); requestAnimationFrame(folgen); } })();
+      lauf.onfinish = function () {
+        if (!auf) karte.open = false;
+        karte.zu = false;
+        karte.lauf = null;
+        lauf.cancel();
+        ausgleichen();
+      };
+    }
+
+    // Weiterscrollen erkennen: ein Stück gescrollt und die Karte ist zum größten Teil vorbei
+    var warte = null;
+    function pruefen() {
+      var hoehe = window.innerHeight;
+      karten.forEach(function (karte) {
+        if (!karte.open || karte.zu) return;
+        var r = karte.getBoundingClientRect();
+        var weg = window.scrollY - (karte.startY || 0);
+        var nachUnten = weg > 80 && r.bottom < hoehe * 0.4;
+        var nachOben = weg < -80 && r.top > hoehe * 0.6;
+        if (nachUnten) schalte(karte, false, true);       // Inhalt darunter bleibt stehen
+        else if (nachOben) schalte(karte, false, false);  // Inhalt darüber bleibt ohnehin stehen
+      });
+    }
+    // Kurz warten, bis das Scrollen nachlässt, damit der Schwung auf dem iPad nicht abgebrochen wird
+    window.addEventListener('scroll', function () {
+      clearTimeout(warte);
+      warte = setTimeout(pruefen, 120);
+    }, { passive: true });
+  })();
+</script>
 </body>
 </html>

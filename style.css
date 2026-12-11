@@ -1,3 +1,6 @@
+/* Fließtext-Schrift (Nunito Sans, SIL Open Font License), vom eigenen Server geladen */
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/nunito-sans-latin.woff2") format("woff2")}
+
 /* Überschriften-Schrift, dem Logo nachempfunden (Itim, SIL Open Font License) */
 @font-face{font-family:"Itim";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/itim-latin.woff2") format("woff2")}
 
@@ -16,7 +19,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;padding-left:200px;-webkit-font-smoothing:antialiased}
+body{font-family:"Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;padding-left:200px;-webkit-font-smoothing:antialiased}
 
 /* Weicher Seitenwechsel (Chrome/Edge), sonst einfaches Einblenden */
 @view-transition{navigation:auto}
@@ -137,23 +140,19 @@ h2::after{content:"";display:block;width:44px;height:3px;margin-top:12px;border-
 .form-status.error{background:#f3dcd2;color:#5a2a1c;border-left-color:#b5513a}
 /* ---- Aufklappbare Leistungs-Karten ---- */
 .cards.services{align-items:start}
-details.service{padding:0;overflow:hidden;interpolate-size:allow-keywords}
+details.service{padding:0;overflow:hidden}
+details.service:hover{transform:none}
+.service-wrap{overflow:hidden}
 details.service>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px}
 details.service>summary::-webkit-details-marker{display:none}
 details.service>summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .4s var(--ease)}
 details.service[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 details.service>summary:focus-visible{outline:2px solid var(--card);outline-offset:-4px;border-radius:var(--r)}
-details.service[open]{grid-column:1/-1}
-details.service::details-content{block-size:0;overflow:clip;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
-details.service[open]::details-content{block-size:auto}
 .service-body{display:grid;gap:20px;padding:0 24px 24px}
 .service-body .media{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:rgba(20,28,20,.25) url("bilder/logo.png") center/34% no-repeat}
 .service-body .media img{display:block;width:100%;height:100%;object-fit:cover}
 .service-text p{max-width:60ch}
 
-@media(min-width:720px){
-  .service-body{grid-template-columns:minmax(240px,2fr) 3fr;align-items:center;gap:28px}
-}
 /* Über uns: Foto neben dem Einleitungstext */
 .about{display:grid;gap:28px;align-items:start;margin-bottom:8px}
 .about .portrait{display:block;width:100%;max-width:340px;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);box-shadow:0 12px 28px rgba(20,28,20,.22)}
@@ -207,6 +206,55 @@ h2{font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.3;text-wrap:balance}
   section{padding-top:56px;padding-bottom:60px}
   .cta{margin-top:48px;padding:32px 20px}
 }
+/* ---- Ablauf in drei Schritten ---- */
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;counter-reset:schritt}
+.steps li{counter-increment:schritt;background:var(--tile);color:var(--card);border-radius:var(--r);padding:26px 24px;box-shadow:0 8px 22px rgba(24,34,20,.16);line-height:1.6}
+.steps li::before{content:counter(schritt);display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:"Itim","Segoe UI",sans-serif;font-size:1.2rem;margin-bottom:14px}
+.steps a{color:var(--gold);text-underline-offset:3px}
+.steps strong{display:block;font-family:"Itim","Segoe UI",sans-serif;font-weight:400;font-size:1.2rem;letter-spacing:.06em;margin-bottom:6px}
+
+/* ---- Galerie mit Unterschrift und Vergrößerung ---- */
+.gallery figure{margin:0;box-shadow:none}
+.gallery .zoom{display:block;width:100%;padding:0;border:0;background:none;border-radius:var(--r);cursor:zoom-in}
+.gallery .zoom:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gallery figcaption{margin-top:10px;font-size:.88rem;text-align:center}
+#lightbox{margin:auto;padding:0;border:0;background:transparent;max-width:94vw;max-height:94vh;overflow:visible;cursor:zoom-out}
+#lightbox::backdrop{background:rgba(18,26,18,.88)}
+#lightbox img{display:block;max-width:94vw;max-height:90vh;border-radius:var(--r)}
+#lightbox .close{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:var(--gold);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+
+/* ---- Sanftes Erscheinen beim Scrollen (nur wo der Browser es selbst kann) ---- */
+@supports (animation-timeline:view()){
+  @keyframes erscheinen{from{opacity:.15;translate:0 24px}to{opacity:1;translate:0 0}}
+  .tile,.gallery figure,.steps li,.cta{animation:erscheinen linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+
+/* ---- Kopfbereich der Startseite ---- */
+.hero.hero-start{flex-direction:column;gap:18px;padding:36px 20px}
+.hero.hero-start h1.logo-hero{margin:0}
+.hero.hero-start .logo-hero img{max-width:min(520px,82vw);max-height:max(190px,calc(68vh - 170px))}
+.hero-sub{margin:0;max-width:none;text-align:center;color:var(--card);font-family:"Itim","Segoe UI",sans-serif;font-size:clamp(1.05rem,2vw,1.35rem);letter-spacing:.08em;text-shadow:0 1px 8px rgba(10,16,10,.7)}
+
+/* ---- Gliederung ---- */
+.wash{background:rgba(24,34,20,.1);border-top:1px solid rgba(248,243,230,.18);border-bottom:1px solid rgba(248,243,230,.18)}
+
+/* ---- Fußzeile ---- */
+footer{text-align:left;padding:44px 8% 22px}
+.foot{max-width:934px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+.foot-brand{display:flex;align-items:center;gap:18px}
+.foot-brand img{width:64px;height:auto}
+.foot-brand p{margin:0;font-size:.85rem;line-height:1.6}
+.foot-brand strong{display:block;font-family:"Itim","Segoe UI",sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
+.foot-legal{max-width:934px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(30,34,24,.18);font-size:.78rem;text-align:center}
+@media(max-width:800px){footer{padding:32px 22px 22px}.foot{flex-direction:column;text-align:center}.foot-brand{flex-direction:column}.foot-nav{justify-content:center}}
+
+/* ---- Einheitliche Bildfarben ---- */
+.tile img,.gallery img,.service-body .media img,.about .portrait{filter:saturate(.9) contrast(1.03) sepia(.06)}
+
+/* Dezente Höhenlinien im Seitenhintergrund (nahtlos kachelbar) */
+body{background:var(--paper) url("bilder/hoehenlinien.svg") repeat;background-size:900px 900px}
+@media(max-width:800px){body{background-size:620px 620px}}
 /* Rücksicht auf Nutzer, die Animationen abgeschaltet haben */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
