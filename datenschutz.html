@@ -8,11 +8,18 @@
 <link rel="icon" type="image/png" href="bilder/logo.png">
 <link rel="stylesheet" href="style.css">
 <script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("vt")})</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Datenschutz – Hoffrichter – Baum · Landschaft · Garten">
+<meta property="og:description" content="Datenschutzerklärung von Hoffrichter – Baum · Landschaft · Garten.">
+<meta property="og:url" content="https://lecndro.github.io/Hoffrichter/datenschutz.html">
+<meta property="og:image" content="https://lecndro.github.io/Hoffrichter/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header class="side" id="side">
   <a class="logo" href="index.html"><img src="bilder/logo-gelb.png" alt="Hoffrichter – Baum · Landschaft · Garten"></a>
-  <button class="menu-btn" onclick="document.getElementById('side').classList.toggle('open')">Menü</button>
+  <button class="menu-btn" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.getElementById('side').classList.toggle('open'))">Menü</button>
   <nav>
     <a href="index.html">Start</a>
     <a href="ueber-uns.html">Über uns</a>

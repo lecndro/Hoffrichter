@@ -75,8 +75,8 @@ a.card{display:block;text-decoration:none;cursor:pointer}
 a.card:focus-visible{outline:2px solid var(--card);outline-offset:3px}
 .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(30,40,20,.22)}
 .hint{border-radius:var(--r);background:var(--tile);color:var(--card);border-left:3px solid var(--tile-accent);padding:16px 20px;margin:12px 0}
-.btn{box-shadow:inset 0 0 0 1px rgba(248,243,230,.28);border-radius:999px;display:inline-block;background:var(--green-dark);color:var(--card);padding:12px 28px;text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;border:0;cursor:pointer;transition:background .4s var(--ease),transform .4s var(--ease)}
-.btn:hover{background:var(--green);transform:translateY(-2px)}
+.btn{box-shadow:inset 0 0 0 1px rgba(248,243,230,.28);border-radius:999px;display:inline-block;background:var(--gold);color:var(--ink);padding:12px 28px;text-decoration:none;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;border:0;cursor:pointer;transition:background .4s var(--ease),transform .4s var(--ease)}
+.btn:hover{background:var(--card);transform:translateY(-2px)}
 
 /* Formular */
 form{display:grid;gap:14px;max-width:520px}
@@ -161,14 +161,52 @@ details.service[open]::details-content{block-size:auto}
   .about{grid-template-columns:minmax(220px,300px) 1fr;gap:44px}
 }
 /* Startseite: Foto als Hintergrund hinter dem Logo */
-.hero.hero-photo{background:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-startseite.jpg") 40% 62%/cover no-repeat #2b332b}
+.hero.hero-photo{background:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-startseite.webp") 40% 62%/cover no-repeat #2b332b}
 .hero.hero-photo::before{display:none}
-.hero.hero-photo.hero-kontakt{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-kontakt.jpg");background-position:0 0,50% 45%}
-.hero.hero-photo.hero-ueber-uns{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-ueber-uns.jpg");background-position:0 0,50% 32%}
-.hero.hero-photo.hero-leistungen{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-leistungen.jpg");background-position:0 0,50% 80%}
+.hero.hero-photo.hero-kontakt{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-kontakt.webp");background-position:0 0,50% 45%}
+.hero.hero-photo.hero-ueber-uns{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-ueber-uns.webp");background-position:0 0,50% 32%}
+.hero.hero-photo.hero-leistungen{background-image:linear-gradient(rgba(18,26,18,.46),rgba(18,26,18,.58)),url("bilder/hero-leistungen.webp");background-position:0 0,50% 80%}
 /* Läuft der weiche Seitenwechsel wirklich (die Klasse "vt" setzt ein kleines Skript im Kopf jeder Seite), übernimmt er das Einblenden.
    Sonst, zum Beispiel beim Öffnen der Dateien direkt vom Computer oder in anderen Browsern, bleiben die Einblend-Animationen aktiv. */
 html.vt section,html.vt .hero h1,html.vt .cards>*{animation:none}
+/* ---- Startseite: Kacheln und Galerie ---- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:24px}
+.tile{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r);background:var(--tile);color:var(--card);text-decoration:none;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.tile:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(30,40,20,.22)}
+.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tile span{display:block;padding:18px 22px 22px;line-height:1.5;font-size:.95rem}
+.tile strong{display:block;font-family:"Itim","Segoe UI",sans-serif;font-weight:400;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.gallery img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* ---- Lesbarkeit und Bedienung ---- */
+.side nav a{font-size:.86rem;opacity:1}
+footer a{display:inline-block;padding:8px 4px}
+section>p a[href^="tel:"],section>p a[href^="mailto:"],section>p a[href*="instagram"]{display:inline-block;padding:4px 0}
+.form-status.hinweis{background:var(--card);color:var(--ink);border-left-color:var(--green-dark)}
+.form-status a{color:inherit;display:inline-block;padding:4px 0}
+
+/* ---- Gestaltung: Rhythmus, Tiefe, Abschluss ---- */
+section{padding-top:96px;padding-bottom:96px}
+h2{font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.3;text-wrap:balance}
+#start>h2+p{font-size:1.1rem;max-width:52ch}
+.tile,.gallery figure,.gallery img,.about .portrait,.card,.service-body .media{box-shadow:0 8px 22px rgba(24,34,20,.16)}
+.tile img{transition:transform .8s var(--ease)}
+.tile:hover img{transform:scale(1.05)}
+.tile{isolation:isolate}
+.tile img{transform-origin:center}
+.tile span{position:relative;z-index:1;background:var(--tile);flex:1}
+.gallery img{transition:filter .5s var(--ease),transform .5s var(--ease)}
+.gallery img:hover{transform:translateY(-4px);filter:brightness(1.06) saturate(1.08)}
+.cta{margin-top:72px;padding:44px 32px;border-radius:calc(var(--r) * 1.5);background:var(--nav);color:var(--card);text-align:center;box-shadow:0 14px 34px rgba(24,34,20,.2)}
+.cta h2{color:var(--gold);margin-bottom:16px}
+.cta h2::after{margin-left:auto;margin-right:auto}
+.cta p{margin:0 auto 24px}
+@media(max-width:800px){
+  section{padding-top:56px;padding-bottom:60px}
+  .cta{margin-top:48px;padding:32px 20px}
+}
 /* Rücksicht auf Nutzer, die Animationen abgeschaltet haben */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
