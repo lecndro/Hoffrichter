@@ -108,5 +108,36 @@
   </div>
   <div class="foot-legal">© 2026 Hoffrichter – Baum · Landschaft · Garten · <a href="impressum.html">Impressum</a> | <a href="datenschutz.html">Datenschutz</a></div>
 </footer>
+<script>
+  // Logo auf der Startseite lässt sich mit der Maus leicht kippen (3D). logo-kipp.js
+  (function () {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return; // nur mit Maus
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bereich = document.querySelector('.hero-start');
+    var titel = bereich && bereich.querySelector('.logo-hero');
+    if (!titel) return;
+    var vorne = titel.querySelector('img');
+    var koerper = document.createElement('span');
+    koerper.className = 'kipp';
+    titel.appendChild(koerper);
+    koerper.appendChild(vorne);
+    for (var i = 1; i <= 7; i++) { // Ebenen dahinter ergeben die Tiefe
+      var ebene = document.createElement('img');
+      ebene.src = 'bilder/logo-voll-kante.png';
+      ebene.alt = '';
+      ebene.setAttribute('aria-hidden', 'true');
+      ebene.className = 'kante';
+      ebene.style.transform = 'translateZ(' + (-1.5 * i) + 'px)';
+      koerper.appendChild(ebene);
+    }
+    bereich.addEventListener('pointermove', function (e) {
+      var r = bereich.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      koerper.style.transform = 'rotateY(' + (x * 28).toFixed(2) + 'deg) rotateX(' + (-y * 22).toFixed(2) + 'deg)';
+    });
+    bereich.addEventListener('pointerleave', function () { koerper.style.transform = ''; });
+  })();
+</script>
 </body>
 </html>
