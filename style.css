@@ -256,6 +256,69 @@ body{background:var(--paper) url("bilder/hoehenlinien.webp") repeat;background-s
 a.card:focus-visible,details.service>summary:focus-visible{outline-color:var(--ink)}
 .card .btn,.cta .btn{box-shadow:inset 0 0 0 1px rgba(30,34,24,.28)}
 .card .btn:hover,.cta .btn:hover{background:var(--card)}
+/* ---- Leistungen: Fenster statt Aufklappen ---- */
+details.service>summary{min-height:84px}
+details.service>summary::after,details.service[open]>summary::after{content:"+";width:auto;height:auto;margin:0;border:0;transform:none;font-size:1.7rem;line-height:1;font-weight:300}
+details.service{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+details.service:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(24,34,20,.22)}
+#leistung{margin:auto;padding:0;border:0;width:min(540px,92vw);max-height:90vh;overflow:auto;overscroll-behavior:contain;border-radius:24px;background:var(--soft);color:var(--ink);box-shadow:0 40px 90px rgba(10,16,10,.5);transition:transform .25s var(--ease)}
+#leistung::backdrop{background:rgba(18,26,18,.6)}
+#leistung[open]{animation:fenster-auf .36s cubic-bezier(.2,.8,.2,1)}
+#leistung[open]::backdrop{animation:fade .36s ease}
+#leistung.geht{animation:fenster-zu .24s ease-in forwards}
+#leistung.geht::backdrop{animation:fade .24s ease reverse forwards}
+@keyframes fenster-auf{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes fenster-zu{from{opacity:1;transform:none}to{opacity:0;transform:translateY(12px) scale(.97)}}
+#leistung .bild .media{aspect-ratio:3/2;max-height:46vh;width:100%;overflow:hidden;background:var(--nav) url("bilder/logo.png") center/26% no-repeat}
+#leistung .bild img{display:block;width:100%;height:100%;object-fit:cover}
+#leistung .text{padding:24px 28px 28px}
+#leistung h2{margin-bottom:14px;font-size:1.4rem;text-align:left}
+#leistung h2::after{background:var(--nav)}
+#leistung .service-text p{max-width:none;margin-bottom:22px;line-height:1.75}
+#leistung .btn{display:block;text-align:center;padding:15px 20px;box-shadow:inset 0 0 0 1px rgba(30,34,24,.18)}
+#leistung .btn:hover{background:var(--tile-accent)}
+#leistung .zu{position:sticky;top:14px;z-index:2;float:right;margin:14px 14px -54px 0;width:40px;height:40px;border:0;border-radius:50%;background:var(--nav);color:var(--gold);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(10,16,10,.3)}
+#leistung .griff{display:none}
+html:has(#leistung[open]){overflow:hidden}
+@media(max-width:800px){
+  #leistung{margin:auto 0 0;width:100%;max-width:100%;max-height:92vh;border-radius:24px 24px 0 0}
+  #leistung[open]{animation:blatt-auf .4s cubic-bezier(.2,.8,.2,1)}
+  #leistung.geht{animation:blatt-zu .24s ease-in forwards}
+  #leistung .griff{display:block;position:absolute;top:8px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:5px;background:var(--soft);box-shadow:0 1px 4px rgba(10,16,10,.4);z-index:2}
+  #leistung .text{padding:20px 22px calc(24px + env(safe-area-inset-bottom))}
+}
+@keyframes blatt-auf{from{transform:translateY(100%)}to{transform:none}}
+@keyframes blatt-zu{from{transform:none}to{transform:translateY(100%)}}
+
+/* Fenster: alles ohne Scrollen sichtbar. Das Foto gibt nach, wenn der Bildschirm niedrig ist. */
+#leistung{max-height:94vh;max-height:94dvh}
+#leistung[open]{display:flex;flex-direction:column}
+#leistung .zu{position:absolute;float:none;top:14px;right:14px;margin:0}
+#leistung .bild{flex:0 1 360px;min-height:96px;overflow:hidden}
+#leistung .bild .media{height:100%;max-height:none;aspect-ratio:auto}
+#leistung .text{flex:0 0 auto}
+@media(max-width:800px){
+  #leistung .bild{flex-basis:260px}
+  #leistung .text{padding:16px 20px calc(18px + env(safe-area-inset-bottom))}
+  #leistung h2{font-size:1.2rem;margin-bottom:8px}
+  #leistung h2::after{margin-top:8px}
+  #leistung .service-text p{font-size:.92rem;line-height:1.55;margin-bottom:14px}
+  #leistung .btn{padding:12px 18px}
+}
+@media(max-height:700px){
+  #leistung .text{padding-top:14px;padding-bottom:16px}
+  #leistung h2{font-size:1.15rem;margin-bottom:8px}
+  #leistung h2::after{display:none}
+  #leistung .service-text p{font-size:.88rem;line-height:1.5;margin-bottom:12px}
+  #leistung .btn{padding:10px 16px}
+}
+@media(max-height:500px) and (min-width:600px){
+  #leistung{margin:auto;width:min(760px,94vw);max-width:94vw;border-radius:20px}
+  #leistung[open]{flex-direction:row}
+  #leistung .bild{flex:0 0 42%}
+  #leistung .text{flex:1 1 0;align-self:center}
+  #leistung .griff{display:none}
+}
 /* Rücksicht auf Nutzer, die Animationen abgeschaltet haben */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

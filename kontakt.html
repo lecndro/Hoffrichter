@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kontakt – Hoffrichter – Baum · Landschaft · Garten</title>
-<meta name="description" content="Kontakt zu Hoffrichter – Baum · Landschaft · Garten in Emmendingen: Anfrage per Formular, Telefon oder E-Mail. Kostenloser Besichtigungstermin.">
+<meta name="description" content="Kontakt zu Hoffrichter – Baum · Landschaft · Garten in Emmendingen: Anfrage über das Kontaktformular. Kostenloser Besichtigungstermin.">
 <link rel="icon" type="image/png" href="bilder/logo.png">
 <link rel="stylesheet" href="style.css">
 <script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("vt")})</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Kontakt – Hoffrichter – Baum · Landschaft · Garten">
-<meta property="og:description" content="Kontakt zu Hoffrichter – Baum · Landschaft · Garten in Emmendingen: Anfrage per Formular, Telefon oder E-Mail. Kostenloser Besichtigungstermin.">
+<meta property="og:description" content="Kontakt zu Hoffrichter – Baum · Landschaft · Garten in Emmendingen: Anfrage über das Kontaktformular. Kostenloser Besichtigungstermin.">
 <meta property="og:url" content="https://lecndro.github.io/Hoffrichter/kontakt.html">
 <meta property="og:image" content="https://lecndro.github.io/Hoffrichter/bilder/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,16 +30,14 @@
 <main>
   <div class="hero small hero-photo hero-kontakt"><h1>Kontakt</h1></div>
   <section>
-    <h2>Wir freuen uns auf Ihre Anfrage</h2>
+    <h2>Ich freue mich auf Ihre Anfrage</h2>
     <p><strong>Hoffrichter – Baum · Landschaft · Garten</strong><br>
     Elias Hoffrichter, Gärtner<br>
     79312 Emmendingen<br>
-    Telefon: <a href="tel:+491608386567">+49 160 838 6567</a><br>
-    E-Mail: <a href="mailto:info@hoffrichter-gruen.de">info@hoffrichter-gruen.de</a><br>
     Instagram: <a href="https://www.instagram.com/hoffrichter.gruen" target="_blank" rel="noopener">@hoffrichter.gruen</a></p>
 
     <h3 id="formular">Nachricht senden</h3>
-    <form id="kontaktformular" action="senden.php" method="post" novalidate>
+    <form id="kontaktformular" action="https://formsubmit.co/info@hoffrichter-gruen.de" method="post" novalidate>
       <input type="text" name="name" aria-label="Name" placeholder="Name" autocomplete="name" required>
       <input type="email" name="email" aria-label="E-Mail-Adresse" placeholder="E-Mail" autocomplete="email" required>
       <input type="tel" name="tel" aria-label="Telefon (optional)" placeholder="Telefon (optional)" autocomplete="tel">
@@ -49,9 +47,6 @@
       <div class="hp" aria-hidden="true">
         <label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-      <!-- Spam-Schutz: Zeitpunkt des Seitenaufrufs. Zu schnell abgeschickte Formulare erkennt der Server als Roboter. -->
-      <input type="hidden" name="t" value="">
-
       <label class="check">
         <input type="checkbox" name="datenschutz" required>
         <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span>
@@ -101,7 +96,6 @@
     var form = document.getElementById('kontaktformular');
     var status = document.getElementById('formstatus');
     var btn = form.querySelector('button[type="submit"]');
-    form.elements['t'].value = Date.now(); // Spam-Schutz: Zeitstempel
 
     function show(type, text) {
       status.className = 'form-status ' + type;
@@ -127,31 +121,28 @@
       btn.disabled = true;
       btn.textContent = 'Wird gesendet …';
 
-      fetch(form.action, {
+      var f = form.elements;
+      fetch('https://formsubmit.co/ajax/info@hoffrichter-gruen.de', {
         method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Anfrage über die Website von ' + f['name'].value,
+          _template: 'table',
+          name: f['name'].value,
+          email: f['email'].value,
+          Telefon: f['tel'].value || '-',
+          Nachricht: f['nachricht'].value
+        })
       })
-        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
-        .then(function (res) {
-          if (!res.ok) { throw new Error((res.d && res.d.fehler) || 'Fehler'); }
-          show('ok', 'Vielen Dank! Ihre Nachricht ist bei uns angekommen. Wir melden uns so schnell wie möglich bei Ihnen.');
+        .then(function (r) { return r.json().then(function (d) { return r.ok && String(d.success) === 'true'; }); })
+        .then(function (ok) {
+          if (!ok) { throw new Error('nicht gesendet'); }
+          show('ok', 'Vielen Dank! Ihre Nachricht ist angekommen. Ich melde mich so schnell wie möglich bei Ihnen.');
           form.reset();
-          form.elements['t'].value = Date.now();
         })
         .catch(function () {
-          // Kein Versand auf dem Server möglich: fertige Nachricht im E-Mail-Programm öffnen
-          var f = form.elements;
-          var text = f['nachricht'].value + '\n\nName: ' + f['name'].value + '\nE-Mail: ' + f['email'].value
-            + (f['tel'].value ? '\nTelefon: ' + f['tel'].value : '');
-          var link = 'mailto:info@hoffrichter-gruen.de?subject=' + encodeURIComponent('Anfrage über die Website von ' + f['name'].value)
-            + '&body=' + encodeURIComponent(text);
-          show('hinweis', 'Fast geschafft: Ihre Nachricht ist noch nicht gesendet. Bitte senden Sie sie in Ihrem E-Mail-Programm ab. Hat sich keines geöffnet, erreichen Sie uns unter info@hoffrichter-gruen.de oder +49 160 838 6567. ');
-          var a = document.createElement('a');
-          a.href = link;
-          a.textContent = 'E-Mail erneut öffnen';
-          status.appendChild(a);
-          window.location.href = link;
+          // Eingaben bleiben stehen, damit man es einfach noch einmal versuchen kann
+          show('error', 'Das Senden hat leider nicht geklappt. Ihre Eingaben sind noch da, bitte versuchen Sie es in ein paar Minuten noch einmal.');
         })
         .finally(function () {
           btn.disabled = false;
