@@ -1,8 +1,8 @@
 /* Fließtext-Schrift (Nunito Sans, SIL Open Font License), vom eigenen Server geladen */
 @font-face{font-family:"Nunito Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/nunito-sans-latin.woff2") format("woff2")}
 
-/* Überschriften-Schrift, dem Logo nachempfunden (Itim, SIL Open Font License) */
-@font-face{font-family:"Itim";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/itim-latin.woff2") format("woff2")}
+/* Überschriften-Schrift (Quicksand, SIL Open Font License), liegt lokal auf der Website */
+@font-face{font-family:"Quicksand";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/quicksand-latin.woff2") format("woff2")}
 
 :root{
   --green:#5f7a3a;
@@ -64,7 +64,7 @@ body{font-family:"Nunito Sans","Segoe UI",Helvetica,Arial,sans-serif;color:var(-
 
 /* Inhalt */
 section{padding:80px 8%;max-width:1100px;margin:0 auto;animation:fade-up .5s var(--ease) .1s both}
-h1,h2,h3{font-family:"Itim","Segoe UI",sans-serif;font-weight:400}
+h1,h2,h3{font-family:"Quicksand","Segoe UI",sans-serif;font-weight:700}
 h2{letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:24px;font-size:1.5rem}
 h3{color:var(--ink);margin:20px 0 6px;scroll-margin-top:90px}
 p{margin-bottom:14px}
@@ -178,7 +178,7 @@ html.vt section,html.vt .hero h1,html.vt .cards>*{animation:none}
 .tile:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(30,40,20,.22)}
 .tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .tile span{display:block;padding:18px 22px 22px;line-height:1.5;font-size:.95rem}
-.tile strong{display:block;font-family:"Itim","Segoe UI",sans-serif;font-weight:400;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.tile strong{display:block;font-family:"Quicksand","Segoe UI",sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
 .gallery img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
 @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
@@ -213,9 +213,9 @@ h2{font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.3;text-wrap:balance}
 /* ---- Ablauf in drei Schritten ---- */
 .steps{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;counter-reset:schritt}
 .steps li{counter-increment:schritt;background:var(--tile);color:var(--card);border-radius:var(--r);padding:26px 24px;box-shadow:0 8px 22px rgba(24,34,20,.16);line-height:1.6}
-.steps li::before{content:counter(schritt);display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:"Itim","Segoe UI",sans-serif;font-size:1.2rem;margin-bottom:14px}
+.steps li::before{content:counter(schritt);display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:"Quicksand","Segoe UI",sans-serif;font-size:1.2rem;margin-bottom:14px}
 .steps a{color:var(--gold);text-underline-offset:3px}
-.steps strong{display:block;font-family:"Itim","Segoe UI",sans-serif;font-weight:400;font-size:1.2rem;letter-spacing:.06em;margin-bottom:6px}
+.steps strong{display:block;font-family:"Quicksand","Segoe UI",sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:.06em;margin-bottom:6px}
 
 /* ---- Galerie mit Unterschrift und Vergrößerung ---- */
 .gallery figure{margin:0;box-shadow:none}
@@ -231,7 +231,7 @@ h2{font-size:clamp(1.45rem,2.4vw,1.85rem);line-height:1.3;text-wrap:balance}
 .hero.hero-start{flex-direction:column;gap:18px;padding:36px 20px}
 .hero.hero-start h1.logo-hero{margin:0}
 .hero.hero-start .logo-hero img{max-width:min(520px,82vw);max-height:max(190px,calc(68vh - 170px))}
-.hero-sub{margin:0;max-width:none;text-align:center;color:var(--card);font-family:"Itim","Segoe UI",sans-serif;font-size:clamp(1.05rem,2vw,1.35rem);letter-spacing:.08em;text-shadow:0 1px 8px rgba(10,16,10,.7)}
+.hero-sub{margin:0;max-width:none;text-align:center;color:var(--card);font-family:"Quicksand","Segoe UI",sans-serif;font-size:clamp(1.05rem,2vw,1.35rem);letter-spacing:.08em;text-shadow:0 1px 8px rgba(10,16,10,.7)}
 
 /* ---- Gliederung ---- */
 .wash{background:rgba(24,34,20,.1);border-top:1px solid rgba(248,243,230,.18);border-bottom:1px solid rgba(248,243,230,.18)}
@@ -242,7 +242,7 @@ footer{text-align:left;padding:44px 8% 22px}
 .foot-brand{display:flex;align-items:center;gap:18px}
 .foot-brand img{width:64px;height:auto}
 .foot-brand p{margin:0;font-size:.85rem;line-height:1.6}
-.foot-brand strong{display:block;font-family:"Itim","Segoe UI",sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase}
+.foot-brand strong{display:block;font-family:"Quicksand","Segoe UI",sans-serif;font-weight:700;font-size:1.25rem;letter-spacing:.12em;text-transform:uppercase}
 .foot-nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase}
 .foot-legal{max-width:934px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(30,34,24,.18);font-size:.78rem;text-align:center}
 @media(max-width:800px){footer{padding:32px 22px 22px}.foot{flex-direction:column;text-align:center}.foot-brand{flex-direction:column}.foot-nav{justify-content:center}}
@@ -446,6 +446,19 @@ main h1,main h2,main h3,main p,main a{overflow-wrap:break-word}
 .titelfeld .zweig path{fill:none;stroke:var(--gold);stroke-width:31;stroke-linecap:round;stroke-linejoin:round}
 html.vt .titelfeld{animation:none}
 @media(max-width:800px){.titelfeld{padding:14px 26px 0}.titelfeld .zweig{height:48px;width:38px}.titelfeld .zweig path{stroke-width:38}.titelfeld .ueberzeile{font-size:.62rem;letter-spacing:.22em}}
+/* ---- Zwischenüberschriften: feine Linie läuft bis zum Rand ---- */
+main section h2{display:flex;align-items:center;gap:22px}
+main section h2::after{flex:1;width:auto;min-width:32px;height:2px;margin:0;border-radius:2px;background:var(--tile);opacity:.55}
+/* schmale Bildschirme: die Linie liegt über die ganze Breite unter der Überschrift */
+@media(max-width:600px){main section h2{display:block}main section h2::after{margin-top:12px}}
+/* mittige Überschrift im Abschluss-Feld und im Leistungsfenster behalten den kurzen Strich */
+main section.cta h2,main .cta h2,main #leistung h2{display:block}
+main section.cta h2::after,main .cta h2::after{width:44px;height:3px;margin:12px auto 0;opacity:1;background:var(--nav)}
+main #leistung h2::after{width:44px;height:3px;margin-top:12px;opacity:1;background:var(--nav)}
+@media(max-width:800px){main #leistung h2::after{margin-top:8px}}
+/* Quicksand immer fett */
+h1,h2,h3,.steps strong,.steps li::before,.hero-sub,.foot-brand strong{font-weight:700}
+
 /* Rücksicht auf Nutzer, die Animationen abgeschaltet haben */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
