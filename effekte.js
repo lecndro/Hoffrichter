@@ -34,9 +34,9 @@ function wennSichtbar(los) {
   var teile = [
     'M264 500L264 420Q264 340 268 285',
     // drei Blätter wie im Logo: rechts unten, links, rechts oben
-    'M266 415Q275 428 297 418L380 376Q412 365 412 398L410 468Q409 490 386 497L325 515Q278 530 264 560',
+    'M264 560Q278 530 325 515L386 497Q409 490 410 468L412 398Q412 365 380 376L297 418Q275 428 266 415',
     'M264 455C205 462 160 432 120 398Q76 372 74 335L72 265Q70 230 105 237L225 270Q249 277 251 300L264 455',
-    'M268 345L274 180Q276 152 303 140L478 63Q515 50 514 92L506 225Q503 252 475 262L345 310Q290 330 268 345'
+    'M268 345Q290 330 345 310L475 262Q503 252 506 225L514 92Q515 50 478 63L303 140Q276 152 274 180L268 345'
   ].map(function (d) {
     var teil = document.createElementNS(ns, 'path');
     teil.setAttribute('d', d);
@@ -51,21 +51,23 @@ function wennSichtbar(los) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !linie.animate) return;
   linie.style.visibility = 'hidden';
   teile.forEach(function (teil) { teil.style.visibility = 'hidden'; });
+  // Eine durchgehende Bewegung: Die Linie läuft langsam aus, geht ohne Halt in den Stiel über,
+  // und jedes Blatt entfaltet sich in dem Moment, in dem der Stiel bei ihm ankommt.
+  // Erst beim Start sichtbar (kein fill nach vorne), sonst blitzen Punkte an den Linienenden auf.
+  var zeichne = function (el, lang, dauer, start, kurve) {
+    el.style.strokeDasharray = lang + ' ' + lang * 2;
+    var bild = el.animate([{ strokeDashoffset: lang * 1.001, visibility: 'visible' }, { strokeDashoffset: 0, visibility: 'visible' }],
+      { duration: dauer, delay: start, easing: kurve, fill: 'forwards' });
+    bild.onfinish = function () { el.style.visibility = ''; el.style.strokeDasharray = ''; bild.cancel(); };
+  };
   wennSichtbar(function () {
-    // erst wächst der Stiel, dann nacheinander die drei Blätter
-    teile.forEach(function (teil, i) {
-      teil.style.strokeDasharray = '1 1';
-      var wachsen = teil.animate([{ strokeDashoffset: 1, visibility: 'visible' }, { strokeDashoffset: 0, visibility: 'visible' }],
-        { duration: [700, 800, 800, 900][i], delay: [1900, 2200, 2450, 2700][i], easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
-      wachsen.onfinish = function () { teil.style.visibility = ''; teil.style.strokeDasharray = ''; wachsen.cancel(); };
-    });
     form();
-    var lang = linie.getTotalLength();
-    linie.style.strokeDasharray = lang;
-    linie.style.visibility = '';
-    linie.animate([{ strokeDashoffset: lang }, { strokeDashoffset: 0 }],
-      { duration: 1700, delay: 300, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'backwards' })
-      .onfinish = function () { linie.style.strokeDasharray = ''; };
+    zeichne(linie, linie.getTotalLength(), 1600, 300, 'cubic-bezier(.5,0,.5,.92)');
+    zeichne(teile[0], 1, 260, 1890, 'linear');
+    var blatt = 'cubic-bezier(.3,.45,.25,1)';
+    zeichne(teile[1], 1, 850, 1900, blatt);
+    zeichne(teile[2], 1, 950, 2030, blatt);
+    zeichne(teile[3], 1, 1100, 2150, blatt);
   });
 })();
 (function () {
@@ -113,7 +115,7 @@ function wennSichtbar(los) {
     vorne.style.opacity = '';
   };
   var heller = function (fertigAb) {
-    var an = vorne.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' });
+    var an = vorne.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 650, easing: 'ease-in-out', fill: 'forwards' });
     if (fertigAb) an.onfinish = ende;
   };
   var wegBild = new Image();
@@ -138,7 +140,7 @@ function wennSichtbar(los) {
       koerper.appendChild(licht);
       var cx = licht.getContext('2d');
       var bild = cx.createImageData(w, h), px = bild.data;
-      var weich = 30, kopf = 130, dauer = 3400, begin = performance.now() + 500, hell = false;
+      var weich = 30, kopf = 130, dauer = 2300, begin = performance.now() + 250, hell = false;
       var lauf = function (jetzt) {
         var t = (jetzt - begin) / dauer;
         if (t < 0) { requestAnimationFrame(lauf); return; }
@@ -149,13 +151,13 @@ function wennSichtbar(los) {
           if (d <= 0) { px[o + 3] = 0; continue; }
           var l = d >= weich ? 1 : d / weich;
           var s = d >= kopf ? 0 : 1 - d / kopf; // Kopf des Lichtstrahls ist weißlicher
-          px[o] = 248 + 3 * s; px[o + 1] = 222 + 12 * s; px[o + 2] = 140 + 35 * s;
+          px[o] = 248 + 2 * s; px[o + 1] = 222 + 6 * s; px[o + 2] = 140 + 18 * s;
           px[o + 3] = deck[k] * l;
         }
         cx.putImageData(bild, 0, 0);
         if (t >= 0.8 && !hell) { hell = true; heller(); }
         if (t < 1) requestAnimationFrame(lauf);
-        else licht.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 800, delay: 300, fill: 'forwards' }).onfinish = ende;
+        else licht.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 550, delay: 150, fill: 'forwards' }).onfinish = ende;
       };
       requestAnimationFrame(lauf);
     } catch (fehler) { heller(true); }
