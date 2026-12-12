@@ -1,4 +1,73 @@
 /* Kleine Bewegungen: Höhenlinien mit Tiefe, Startlogo leuchtet auf und wandert beim Scrollen in die Leiste. */
+/* Vorgeladene Seiten: Animationen erst starten, wenn die Seite wirklich angezeigt wird */
+function wennSichtbar(los) {
+  if (document.prerendering) document.addEventListener('prerenderingchange', los, { once: true });
+  else los();
+}
+
+/* Seitenüberschrift: die Linie zeichnet sich wie im Logo, Start und Öffnung unten rechts */
+(function () {
+  var feld = document.querySelector('.titelfeld');
+  if (!feld) return;
+  var ns = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'rahmen');
+  svg.setAttribute('aria-hidden', 'true');
+  var linie = document.createElementNS(ns, 'path');
+  svg.appendChild(linie);
+  feld.appendChild(svg);
+  var form = function () {
+    var w = feld.offsetWidth, h = feld.offsetHeight, r = 24, o = 1.5;
+    // wie im Logo: die untere Linie biegt in den Stiel ein, daneben eine kleine Lücke
+    var zb = parseFloat(getComputedStyle(zweig).width), zh = parseFloat(getComputedStyle(zweig).height);
+    var m = Math.min(zb / 480, zh / 600), stiel = w / 2 - 31 * m, bogen = 80 * m;
+    linie.setAttribute('d', ['M', stiel + 16, h - o, 'L', w - r, h - o, 'Q', w - o, h - o, w - o, h - r,
+      'L', w - o, r, 'Q', w - o, o, w - r, o, 'L', r, o, 'Q', o, o, o, r,
+      'L', o, h - r, 'Q', o, h - o, r, h - o, 'L', stiel - bogen, h - o, 'Q', stiel, h - o, stiel, h - o - bogen].join(' '));
+  };
+  // Pflanze aus dem Logo unter der Überschrift
+  var zweig = document.createElementNS(ns, 'svg');
+  zweig.setAttribute('class', 'zweig');
+  zweig.setAttribute('viewBox', '55 -20 480 600');
+  zweig.setAttribute('aria-hidden', 'true');
+  var teile_nr = 0;
+  var teile = [
+    'M264 500L264 420Q264 340 268 285',
+    // drei Blätter wie im Logo: rechts unten, links, rechts oben
+    'M266 415Q275 428 297 418L380 376Q412 365 412 398L410 468Q409 490 386 497L325 515Q278 530 264 560',
+    'M264 455C205 462 160 432 120 398Q76 372 74 335L72 265Q70 230 105 237L225 270Q249 277 251 300L264 455',
+    'M268 345L274 180Q276 152 303 140L478 63Q515 50 514 92L506 225Q503 252 475 262L345 310Q290 330 268 345'
+  ].map(function (d) {
+    var teil = document.createElementNS(ns, 'path');
+    teil.setAttribute('d', d);
+    teil.setAttribute('pathLength', '1');
+    if (teile_nr++) teil.setAttribute('transform', 'translate(0 -60)');
+    zweig.appendChild(teil);
+    return teil;
+  });
+  feld.appendChild(zweig);
+  form();
+  if (window.ResizeObserver) new ResizeObserver(form).observe(feld);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !linie.animate) return;
+  linie.style.visibility = 'hidden';
+  teile.forEach(function (teil) { teil.style.visibility = 'hidden'; });
+  wennSichtbar(function () {
+    // erst wächst der Stiel, dann nacheinander die drei Blätter
+    teile.forEach(function (teil, i) {
+      teil.style.strokeDasharray = '1 1';
+      var wachsen = teil.animate([{ strokeDashoffset: 1, visibility: 'visible' }, { strokeDashoffset: 0, visibility: 'visible' }],
+        { duration: [700, 800, 800, 900][i], delay: [1900, 2200, 2450, 2700][i], easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+      wachsen.onfinish = function () { teil.style.visibility = ''; teil.style.strokeDasharray = ''; wachsen.cancel(); };
+    });
+    form();
+    var lang = linie.getTotalLength();
+    linie.style.strokeDasharray = lang;
+    linie.style.visibility = '';
+    linie.animate([{ strokeDashoffset: lang }, { strokeDashoffset: 0 }],
+      { duration: 1700, delay: 300, easing: 'cubic-bezier(.6,0,.3,1)', fill: 'backwards' })
+      .onfinish = function () { linie.style.strokeDasharray = ''; };
+  });
+})();
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var maus = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -92,8 +161,10 @@
     } catch (fehler) { heller(true); }
   };
   wegBild.onerror = function () { heller(true); };
-  if (window.LOGO_WEG) wegBild.src = window.LOGO_WEG; else heller(true);
-  setTimeout(ende, 9000);
+  wennSichtbar(function () {
+    if (window.LOGO_WEG) wegBild.src = window.LOGO_WEG; else heller(true);
+    setTimeout(ende, 9000);
+  });
 
   /* Beim Scrollen wandert das Logo zur Leiste und erscheint dort über den Reitern */
   if (!ziel || !seite) return;
