@@ -198,3 +198,29 @@ function wennSichtbar(los) {
   addEventListener('load', function () { start = null; anfrage(); });
   anfrage();
 })();
+
+/* Drei Schritte am Handy: wie weit die Linie gelb ist, hängt von der Scrollhöhe ab */
+(function () {
+  var liste = document.querySelector('.steps');
+  if (!liste) return;
+  var schmal = window.matchMedia('(max-width: 800px)');
+  var punkte = liste.querySelectorAll('li');
+  var wartet = false;
+  liste.classList.add('leuchtweg');
+  var zeichnen = function () {
+    wartet = false;
+    if (!schmal.matches) return;
+    var marke = window.innerHeight * 0.66;   // gedachte Lesehöhe im unteren Drittel
+    punkte.forEach(function (li) {
+      var r = li.getBoundingClientRect();
+      li.classList.toggle('an', marke >= r.top + 22);
+      // die Linie beginnt 52px unter dem Punkt und reicht 20px über den Eintrag hinaus
+      var anteil = (marke - (r.top + 52)) / (r.height - 32);
+      li.style.setProperty('--fuell', Math.max(0, Math.min(1, anteil)) * 100 + '%');
+    });
+  };
+  var anfrage = function () { if (!wartet) { wartet = true; requestAnimationFrame(zeichnen); } };
+  window.addEventListener('scroll', anfrage, { passive: true });
+  window.addEventListener('resize', anfrage);
+  zeichnen();
+})();

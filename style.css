@@ -459,6 +459,13 @@ main #leistung h2::after{width:44px;height:3px;margin-top:12px;opacity:1;backgro
 /* Quicksand immer fett */
 h1,h2,h3,.steps strong,.steps li::before,.hero-sub,.foot-brand strong{font-weight:700}
 
+/* ---- Drei Schritte am Handy: die Linie füllt sich beim Scrollen gelb, die Punkte leuchten nacheinander auf ---- */
+@media(max-width:800px){
+  .steps.leuchtweg li::before{transition:background .5s ease,color .5s ease,box-shadow .7s ease}
+  .steps.leuchtweg li.an::before{background:var(--gold);color:var(--ink);box-shadow:0 0 0 3px rgba(248,222,140,.12),0 0 7px rgba(248,222,140,.2)}
+  .steps.leuchtweg li:not(:last-child)::after{width:2px;left:21px;border-radius:2px;
+    background:linear-gradient(rgba(248,222,140,.8),rgba(248,222,140,.8)) top/100% var(--fuell,0%) no-repeat,rgba(30,34,24,.25)}
+}
 /* Rücksicht auf Nutzer, die Animationen abgeschaltet haben */
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
