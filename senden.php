@@ -7,7 +7,6 @@
 // ---- Einstellungen ----
 $empfaenger = 'info@hoffrichter-gruen.de';   // Hierhin gehen die Anfragen
 $mindestSekunden = 3;                         // Schneller abgeschickte Formulare gelten als Roboter
-$hoechstSekunden = 60 * 60 * 24;              // Formular, das länger als 24 h offen war, wird abgelehnt
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -33,13 +32,10 @@ function einzeilig(string $s): string
 if (!empty($_POST['website'])) {
     antwort(200, true);
 }
-// 2) Zeitstempel prüfen
-$t = (int) ($_POST['t'] ?? 0);
-$vergangen = time() - (int) floor($t / 1000);
-if ($t <= 0 || $vergangen < $mindestSekunden || $vergangen > $hoechstSekunden) {
+// 2) Wie lange war das Formular offen? Der Browser misst das selbst, so stört eine falsch gehende Uhr nicht.
+if ((int) ($_POST['dauer'] ?? 0) < $mindestSekunden * 1000) {
     antwort(400, false, 'Zeitprüfung fehlgeschlagen.');
 }
-
 // ---- Eingaben prüfen ----
 $name = einzeilig($_POST['name'] ?? '');
 $email = einzeilig($_POST['email'] ?? '');
@@ -57,8 +53,7 @@ if (mb_strlen($name) > 120 || mb_strlen($tel) > 60 || mb_strlen($nachricht) > 50
 }
 
 // ---- Mail zusammenbauen ----
-$host = preg_replace('/^www\./', '', $_SERVER['SERVER_NAME'] ?? 'localhost');
-$absender = 'webformular@' . $host; // Muss eine Adresse der eigenen Domain sein, sonst lehnen viele Anbieter die Mail ab
+$absender = $empfaenger; // IONOS verschickt nur mit einer Adresse, die im eigenen Konto existiert
 
 $betreff = 'Neue Anfrage über die Website von ' . $name;
 $text = "Neue Anfrage über das Kontaktformular\n\n"

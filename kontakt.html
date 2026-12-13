@@ -13,8 +13,8 @@
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Kontakt – Hoffrichter – Baum · Landschaft · Garten">
 <meta property="og:description" content="Kontakt zu Hoffrichter – Baum · Landschaft · Garten in Emmendingen: Anfrage über das Kontaktformular. Kostenloser Besichtigungstermin.">
-<meta property="og:url" content="https://lecndro.github.io/Hoffrichter/kontakt.html">
-<meta property="og:image" content="https://lecndro.github.io/Hoffrichter/bilder/vorschau.jpg">
+<meta property="og:url" content="https://hoffrichter-gruen.de/kontakt.html">
+<meta property="og:image" content="https://hoffrichter-gruen.de/bilder/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
@@ -42,7 +42,7 @@
   </section>
   <div class="wash"><section>
     <h2 id="formular">Nachricht senden</h2>
-    <form id="kontaktformular" action="https://formsubmit.co/info@hoffrichter-gruen.de" method="post" novalidate>
+    <form id="kontaktformular" action="senden.php" method="post" novalidate>
       <input type="text" name="name" aria-label="Name" placeholder="Name" autocomplete="name" required>
       <input type="email" name="email" aria-label="E-Mail-Adresse" placeholder="E-Mail" autocomplete="email" required>
       <input type="tel" name="tel" aria-label="Telefon (optional)" placeholder="Telefon (optional)" autocomplete="tel">
@@ -62,6 +62,12 @@
     </form>
   </section></div>
 </main>
+<dialog id="danke" aria-labelledby="danke-titel">
+  <span class="haken" aria-hidden="true"></span>
+  <h2 id="danke-titel">Vielen Dank!</h2>
+  <p>Ihre Nachricht ist angekommen. Ich melde mich so schnell wie möglich bei Ihnen.</p>
+  <button type="button" class="btn" autofocus>Schließen</button>
+</dialog>
 <footer>
   <div class="foot">
     <div class="foot-brand">
@@ -103,6 +109,13 @@
     var status = document.getElementById('formstatus');
     var btn = form.querySelector('button[type="submit"]');
 
+    var geoeffnet = Date.now(); // Spam-Schutz: sehr schnell abgeschickte Formulare kommen von Robotern
+
+    // Bestätigung als Fenster in der Bildschirmmitte
+    var danke = document.getElementById('danke');
+    danke.querySelector('button').addEventListener('click', function () { danke.close(); });
+    danke.addEventListener('click', function (e) { if (e.target === danke) danke.close(); }); // Klick neben das Fenster
+
     function show(type, text) {
       status.className = 'form-status ' + type;
       status.textContent = text;
@@ -119,7 +132,7 @@
       }
       // Roboter haben das versteckte Feld ausgefüllt: so tun, als wäre alles gut, aber nichts senden
       if (form.elements['website'].value) {
-        show('ok', 'Vielen Dank! Ihre Nachricht wurde gesendet.');
+        danke.showModal();
         form.reset();
         return;
       }
@@ -127,23 +140,13 @@
       btn.disabled = true;
       btn.textContent = 'Wird gesendet …';
 
-      var f = form.elements;
-      fetch('https://formsubmit.co/ajax/info@hoffrichter-gruen.de', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          _subject: 'Anfrage über die Website von ' + f['name'].value,
-          _template: 'table',
-          name: f['name'].value,
-          email: f['email'].value,
-          Telefon: f['tel'].value || '-',
-          Nachricht: f['nachricht'].value
-        })
-      })
-        .then(function (r) { return r.json().then(function (d) { return r.ok && String(d.success) === 'true'; }); })
+      var daten = new FormData(form);
+      daten.append('dauer', Date.now() - geoeffnet);
+      fetch('senden.php', { method: 'POST', body: daten })
+        .then(function (r) { return r.json().then(function (d) { return r.ok && d.ok === true; }); })
         .then(function (ok) {
           if (!ok) { throw new Error('nicht gesendet'); }
-          show('ok', 'Vielen Dank! Ihre Nachricht ist angekommen. Ich melde mich so schnell wie möglich bei Ihnen.');
+          danke.showModal();
           form.reset();
         })
         .catch(function () {
